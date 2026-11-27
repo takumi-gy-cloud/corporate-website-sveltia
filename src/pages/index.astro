@@ -1,11 +1,248 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MainVisual from "../components/MainVisual.astro";
+import AboutSection from "../components/AboutSection.astro";
+import InformationSection from "../components/InformationSection.astro";
+
+
+const services = [
+  {
+    title: "マニュアルDX事業",
+    description: "企業の課題を解決するWebサイトを構築します。",
+  },
+  {
+    title: "Webソリューション",
+    description: "データを活用した効果的なマーケティングを支援します。",
+  },
+  {
+    title: "プロフェッショナルサービス",
+    description: "ビジネスの成長に向けた最適な戦略をご提案します。",
+  },
+];
+
+const news = [
+  { date: "2026.11.20", title: "コーポレートサイトを公開しました。" },
+  { date: "2026.11.15", title: "新しいサービスの提供を開始しました。" },
+  { date: "2026.11.01", title: "お知らせページを開設しました。" },
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Corporate Website</title>
+    <meta name="description" content="企業のサービスと最新情報をご紹介します。" />
+  </head>
+
+  <body>
+    <Header />
+		<MainVisual />
+		<AboutSection />
+		<InformationSection />
+    <main>
+      <section id="services" class="section">
+        <p class="eyebrow">OUR SERVICES</p>
+        <h2>事業内容</h2>
+
+        <div class="service-list">
+          {services.map((service) => (
+            <article class="service-card">
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- <section id="news" class="section news-section">
+        <p class="eyebrow">LATEST INFORMATION</p>
+        <h2>お知らせ</h2>
+
+        <div class="news-list">
+          {news.map((item) => (
+            <article class="news-item">
+              <time>{item.date}</time>
+              <p>{item.title}</p>
+            </article>
+          ))}
+        </div>
+      </section> -->
+
+      <section id="contact" class="contact">
+        <h2>お問い合わせ</h2>
+        <p>ご相談・ご質問はこちらからお問い合わせください。</p>
+        <a href="mailto:info@example.com" class="button">CONTACT →</a>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    color: #222;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+  }
+
+  header {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 30px;
+  }
+
+  nav a {
+    color: #333;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .hero {
+    padding: 130px 10%;
+    background: #f3f6fa;
+  }
+
+  .eyebrow {
+    color: #3574bd;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.5;
+  }
+
+  .hero p {
+    line-height: 1.8;
+  }
+
+  .button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 28px;
+    color: white;
+    background: #2865a5;
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .section {
+    padding: 90px 10%;
+  }
+
+  .section h2,
+  .contact h2 {
+    font-size: 32px;
+  }
+
+  .service-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .service-card {
+    padding: 30px;
+    border: 1px solid #ddd;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+  }
+
+  .service-card p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+
+  .news-section {
+    background: #f8f9fb;
+  }
+
+  .news-list {
+    margin-top: 35px;
+  }
+
+  .news-item {
+    display: flex;
+    gap: 35px;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .news-item time {
+    color: #777;
+    white-space: nowrap;
+  }
+
+  .contact {
+    padding: 80px 10%;
+    text-align: center;
+  }
+
+  footer {
+    padding: 30px;
+    color: #aaa;
+    background: #222;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  @media (max-width: 700px) {
+    header {
+      padding: 0 5%;
+    }
+
+    nav {
+      gap: 12px;
+    }
+
+    nav a {
+      font-size: 10px;
+    }
+
+    .hero {
+      padding: 80px 7%;
+    }
+
+    .section {
+      padding: 65px 7%;
+    }
+
+    .service-list {
+      grid-template-columns: 1fr;
+    }
+
+    .news-item {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>
+

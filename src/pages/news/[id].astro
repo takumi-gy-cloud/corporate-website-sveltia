@@ -1,0 +1,46 @@
+
+---
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const newsList = await getCollection("news");
+
+  return newsList.map((news) => ({
+    params: { id: news.id },
+    props: { news },
+  }));
+}
+
+const { news } = Astro.props;
+const { Content } = await render(news);
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{news.data.title} | CyberTech</title>
+  </head>
+
+  <body>
+    <main>
+      <article>
+        <p>
+          {news.data.date.toLocaleDateString("ja-JP")}
+        </p>
+
+        <h1>{news.data.title}</h1>
+
+        {news.data.category && (
+          <p>{news.data.category}</p>
+        )}
+
+        <div class="article-content">
+          <Content />
+        </div>
+
+        <a href="/">トップページへ戻る</a>
+      </article>
+    </main>
+  </body>
+</html>
