@@ -1,0 +1,36 @@
+
+backend:
+  name: github
+  repo: takumi-gy-cloud/corporate-website-sveltia
+  branch: main
+  auth_methods:
+    - token
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: news
+    label: お知らせ
+    label_singular: お知らせ
+    folder: src/content/news
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - name: title
+        label: タイトル
+        widget: string
+
+      - name: date
+        label: 公開日
+        widget: datetime
+
+      - name: category
+        label: カテゴリー
+        widget: string
+        required: false
+
+      - name: body
+        label: 本文
+        widget: markdown
